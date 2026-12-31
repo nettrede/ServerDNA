@@ -1,0 +1,19 @@
+Release checklist
+=================
+
+1. Require independent source review, green native Linux matrix, offline
+   runtime traces, permission tests and dependency review. Check binary
+   provenance and inventory all package entries. Reject unexpected files.
+2. Synchronize CLI, package and manual versions. Date the reviewed entries
+   in CHANGELOG.md. Rebuild twice with identical pinned toolchain versions
+   in clean environments. Compare SHA256SUMS and inspect any difference.
+3. Verify checksums locally. Sign SHA256SUMS with the approved offline
+   release identity using gpg --armor --detach-sign SHA256SUMS.
+   Never commit signing material or create an ad-hoc release identity.
+4. Verify the signature against a previously authenticated fingerprint
+   using gpg --verify SHA256SUMS.asc SHA256SUMS and sha256sum -c SHA256SUMS.
+5. Obtain explicit approval for publication, tag and attach the reviewed
+   binaries, packages, manifest and signature to the release. No workflow
+   publishes automatically. A signed APT archive requires separate approval.
+
+Development artifacts are unsigned. A checksum alone cannot prove authorship.

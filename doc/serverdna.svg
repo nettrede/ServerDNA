@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 354" width="1040" height="354" role="img" aria-labelledby="title desc">
+<title id="title">ServerDNA by Nettrede — Know your server.</title>
+<desc id="desc">Linux terminal preview with simulated CPU, RAM and root filesystem meters.</desc>
+<defs>
+  <linearGradient id="night" x2="1" y2=".5"><stop stop-color="#081c2a"/><stop offset="1" stop-color="#0f2b3b"/></linearGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#bed7f2" opacity=".075"/></pattern>
+  <pattern id="bars" width="7" height="12" patternUnits="userSpaceOnUse"><rect width="5" height="12" rx="1" fill="white"/></pattern>
+  <mask id="meter"><rect width="100%" height="100%" fill="url(#bars)"/></mask>
+</defs>
+<rect width="1040" height="354" rx="18" fill="url(#night)"/>
+<rect width="1040" height="354" rx="18" fill="url(#grid)"/>
+<g font-family="Verdana,Arial,sans-serif" fill="#f3f8fc">
+<g transform="translate(48 58)" stroke="#ff7849" stroke-width="5" stroke-linecap="round" fill="none">
+<path d="M0 0C0 18 36 18 36 36M36 0C36 18 0 18 0 36M10 3H26M10 33H26"/>
+</g>
+<text x="100" y="84" fill="#becfd8" font-size="16" letter-spacing="3">BY NETTREDE</text>
+<text x="44" y="177" font-weight="bold" font-size="65" letter-spacing="-3">Server<tspan fill="#ff7849">DNA</tspan></text>
+<text x="48" y="220" font-size="25">Know your server.</text>
+<text x="49" y="299" font-size="15" fill="#abc4d3" letter-spacing="1.4">LINUX   /   GO   /   MIT</text>
+</g>
+<rect x="445" y="36" width="555" height="282" rx="13" fill="#06131e" stroke="#335062" stroke-width="2"/>
+<path d="M446 82H999" stroke="#273d4a"/>
+<g font-family="monospace" font-size="16" fill="#f1f8fc">
+<text x="470" y="65"><tspan fill="#ff7849">$ </tspan>serverdna live</text>
+<circle cx="898" cy="59" r="5" fill="#59dfab"/>
+<text x="914" y="65" fill="#59dfab">LIVE</text>
+<text x="470" y="121">CPU busy</text><text x="470" y="161">RAM</text><text x="470" y="201">Root /</text>
+<g mask="url(#meter)">
+<path stroke="#233946" stroke-width="12" d="M581 115h315M581 155h315M581 195h315"/>
+<path stroke="#59dfab" stroke-width="12" d="M581 115h70M581 155h133M581 195h182"/>
+</g>
+<text x="970" text-anchor="end" y="121">22.2%</text><text x="970" text-anchor="end" y="161">42.2%</text><text x="970" text-anchor="end" y="201">57.8%</text>
+<text x="470" y="238" fill="#abc4d3">454 GiB total | 262 GiB used</text>
+<text x="470" y="290" fill="#ff905d">p pause   d disks   r refresh   q quit</text>
+</g>
+</svg>

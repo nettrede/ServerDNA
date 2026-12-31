@@ -1,0 +1,6 @@
+**
+!files/
+!files/smoke.sh
+!files/trace.sh
+!dist/
+!dist/*.deb

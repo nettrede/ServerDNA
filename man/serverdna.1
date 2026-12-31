@@ -1,0 +1,35 @@
+.TH SERVERDNA 1
+.SH NAME
+serverdna \- local Linux server inventory
+.SH SYNOPSIS
+.B serverdna
+[identity|hardware|disks|network|services|security|export|live]
+[--json] [--no-color] [--redact]
+.SH DESCRIPTION
+Reads local Linux metadata and writes a report to standard output.
+Without a command, display all sections. No persistent process or history.
+.SH LIVE
+Interactive terminal only. Press p to pause, d for disk focus, j/k to scroll,
+r to refresh and q to exit. Samples are retained in memory only.
+.SH OPTIONS
+.TP
+.B --redact
+Omit host, time zone, boot timestamp, DMI names and network details.
+Review the remaining hardware, service and timing data before sharing.
+.TP
+.B --json
+Emit schema 1 JSON. The export command always enables JSON and redaction.
+.TP
+.B --no-color
+Disable ANSI colors. NO_COLOR is also respected.
+.TP
+.B --version
+Print the development version.
+.TP
+.B --help
+List commands.
+.SH LIMITATIONS
+Service observations are hints. They cannot establish that a firewall is effective.
+Run unprivileged. Output can contain private information.
+.SH EXIT STATUS
+0 success including partial results, 1 timeout or output error, 2 usage error.

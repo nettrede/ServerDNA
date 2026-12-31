@@ -1,0 +1,44 @@
+name: Linux checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Check sources
+        run: |
+          test -z "$(gofmt -l bin config serverdna)"
+          go vet ./...
+          go test -race -cover ./...
+          go test -bench . -benchmem ./serverdna/collect
+          go test -fuzz FuzzMetrics -fuzztime 10s ./serverdna/collect
+          test -z "$(go list -m all | tail -n +2)"
+      - name: Package
+        run: |
+          python3 files/build.py
+          python3 files/check_packages.py
+          (cd dist && sha256sum -c SHA256SUMS)
+          for pkg in dist/*.deb; do dpkg-deb --info "$pkg"; dpkg-deb --contents "$pkg"; done
+      - name: Disposable installation, removal and offline runtime
+        run: |
+          arch=$(dpkg --print-architecture)
+          for base in ubuntu:22.04 ubuntu:24.04 ubuntu:26.04 debian:12 debian:13; do
+            docker build --build-arg BASE="$base" --build-arg ARCH="$arch" -f files/Dockerfile -t dna-test .
+            docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --pids-limit 64 --memory 96m dna-test
+            docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 96m dna-test sh /srv/trace.sh
+          done
+      - name: Go vulnerability check
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...

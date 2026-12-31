@@ -1,0 +1,12 @@
+/dist/
+/serverdna-local
+/review-locally.json
+/coverage.out
+*.test
+*.deb
+*.asc
+*.key
+.env
+*.local
+*.log
+/reports/

@@ -1,0 +1,26 @@
+Development guide
+=================
+
+bin/serverdna       CLI, exit codes, terminal sizing and deadline
+config              compiled service definitions
+serverdna/collect   local data readers and parser tests
+serverdna/report    schema, normalization, text and JSON tests
+doc                 technical references
+files               build and isolated verification tools
+man                 manual page
+.github             project workflows and templates
+
+Use a disposable Linux VM. Run gofmt -w bin config serverdna, go vet ./...
+and go test -race ./... before submission. Run go test -bench . -benchmem
+./serverdna/collect for parser benchmarks. Exercise malformed input with
+go test -fuzz FuzzMetrics -fuzztime 30s ./serverdna/collect.
+
+Build with python3 files/build.py and inspect with python3 files/check_packages.py.
+The Linux workflow describes offline, read-only container checks on both CPU
+families. Building test images needs network access. Runtime checks do not.
+Use synthetic data for examples and screenshots. Do not run tests on production.
+
+For a new service, add one explicit catalog entry and fixtures. Check Linux
+comm truncation, executable aliases, service wrappers and unavailable data.
+For a new module, define the privacy policy first, wire it into Collect and the
+CLI, document limits, test failure paths and update the change log.
