@@ -4,7 +4,7 @@ import gzip, hashlib, io, os, subprocess, tarfile, tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "dist"
-VERSION = "0.1.0~dev"
+VERSION = "0.1.1~dev"
 
 def archive(entries):
     data = io.BytesIO()

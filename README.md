@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nettrede/ServerDNA/releases/tag/v0.1.0-dev"><b>Download preview</b></a> ·
+  <a href="https://github.com/nettrede/ServerDNA/releases/tag/v0.1.1-dev"><b>Download preview</b></a> ·
   <a href="#install-on-ubuntu-or-debian">Install</a> ·
   <a href="doc/architecture.md">How it works</a> ·
   <a href="doc/json.md">JSON</a> ·
@@ -21,35 +21,29 @@ $ serverdna live
 $ serverdna disks
 ```
 
-No account, background agent or telemetry. Runs offline as an ordinary user. Quit the dashboard and it stops sampling.
+No account, background agent or telemetry. All inventory commands run offline as an ordinary user. Quit the dashboard and it stops sampling.
 
 > [!NOTE]
-> **0.1.0-dev · Developer preview.** The banner uses synthetic values. The Ubuntu 24.04 AMD64 package has been installed and removed in Docker. Native ARM64 testing and independent review are pending. This preview is unsigned. The hashes below check file integrity. They do not establish publisher identity.
+> **0.1.1-dev · Developer preview.** The banner uses synthetic values. Independent review is pending. This preview is unsigned. The package hashes in the installer check file integrity. They do not establish publisher identity.
 
 ## Install on Ubuntu or Debian
 
-[Download the AMD64 package](https://github.com/nettrede/ServerDNA/releases/download/v0.1.0-dev/serverdna-amd64.deb) · [Download the ARM64 package](https://github.com/nettrede/ServerDNA/releases/download/v0.1.0-dev/serverdna-arm64.deb) · [All files and checksums](https://github.com/nettrede/ServerDNA/releases/tag/v0.1.0-dev)
-
-For a test machine with curl and sudo, paste this block. It selects your architecture, verifies the package and asks for elevated privileges only for installation.
+Install or upgrade with one command on AMD64 or ARM64. Requires curl and either sudo or a root shell.
 
 ```sh
-(
-  set -eu
-  arch=$(dpkg --print-architecture)
-  case "$arch" in
-    amd64) hash=99529ebf4c877ae2b991b6508144f4f7dbee019d13e024c576464b5a727886e5 ;;
-    arm64) hash=7714729d0b016747e8c167b6ba94228c5552de875185525b4316399681c9947c ;;
-    *) echo "Unsupported architecture: $arch" >&2; exit 1 ;;
-  esac
-  tmp=$(mktemp -d)
-  trap 'rm -f "$tmp/serverdna.deb"; rmdir "$tmp"' EXIT
-  cd "$tmp"
-  curl -fsSL --proto '=https' --proto-redir '=https' "https://github.com/nettrede/ServerDNA/releases/download/v0.1.0-dev/serverdna-$arch.deb" -o serverdna.deb
-  printf '%s  serverdna.deb\n' "$hash" | sha256sum -c -
-  sudo dpkg -i ./serverdna.deb
-  serverdna --version
-)
+curl -qfsSL https://raw.githubusercontent.com/nettrede/ServerDNA/main/install.sh | sh
 ```
+
+This runs the [installer from main](install.sh) with your shell's privileges. Read it first. It verifies the package against the SHA-256 pinned in the script, checks the package name, architecture and version, and invokes dpkg. It refuses downgrades. For a fixed version, [download the preview files](https://github.com/nettrede/ServerDNA/releases/tag/v0.1.1-dev).
+
+### Check for updates
+
+```sh
+serverdna update-check
+serverdna update-check --json
+```
+
+Only this command contacts GitHub. It checks the 30 most recent release entries for numeric versions and development tags. Stable builds skip previews. GitHub sees the request IP and a generic user agent. No host inventory, local version, credentials or telemetry are sent. Offline, rate-limited and invalid responses produce an error. Run the installer again to upgrade when ready.
 
 **Remove** with `sudo dpkg -r serverdna`. To update, verify and install a newer package. No automatic updates or APT source are added.
 

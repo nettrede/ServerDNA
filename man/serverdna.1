@@ -3,11 +3,16 @@
 serverdna \- local Linux server inventory
 .SH SYNOPSIS
 .B serverdna
-[identity|hardware|disks|network|services|security|export|live]
+[identity|hardware|disks|network|services|security|export|live|update-check]
 [--json] [--no-color] [--redact]
 .SH DESCRIPTION
 Reads local Linux metadata and writes a report to standard output.
 Without a command, display all sections. No persistent process or history.
+.SH UPDATE CHECK
+Only update-check contacts GitHub over HTTPS. It sends no inventory, reads
+public release metadata and never installs software. GitHub sees your source IP.
+Development builds include development releases. Stable builds skip previews.
+Use --json for machine-readable results. Errors exit with status 1.
 .SH LIVE
 Interactive terminal only. Press p to pause, d for disk focus, j/k to scroll,
 r to refresh and q to exit. Samples are retained in memory only.

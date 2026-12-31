@@ -5,7 +5,7 @@ test "$(id -u)" -ne 0
 test ! -w /etc
 test ! -w /usr/bin
 test ! -w /tmp
-serverdna --version | grep -F '0.1.0-dev'
+serverdna --version | grep -F '0.1.1-dev'
 serverdna --help | grep -F 'Know your server'
 for section in identity hardware services security network; do
   serverdna "$section" --json | grep -F "\"name\": \"$section\""

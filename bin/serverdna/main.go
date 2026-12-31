@@ -1,29 +1,32 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"os"
 	"serverdna/serverdna/collect"
 	"serverdna/serverdna/report"
+	"serverdna/serverdna/update"
 	"time"
 )
 
-const version = "0.1.0-dev"
+const version = "0.1.1-dev"
 const help = `ServerDNA by Nettrede | Know your server.
 
-Usage: serverdna [identity|hardware|disks|network|services|security|export|live] [options]
+Usage: serverdna [identity|hardware|disks|network|services|security|export|live|update-check] [options]
 
 No command     Display the local overview
 live           Interactive resource view (q quit, p pause, d disks, j/k scroll)
 disks          Show mounted storage, capacity, usage and reserved space
 export         Redacted JSON to stdout. Review before sharing.
+update-check   Check GitHub for a newer version. Never installs anything.
 --json         Machine-readable output
 --redact       Omit identifiers, addresses, routes and listeners
 --no-color     Disable ANSI styling (also respects NO_COLOR)
 --version      Show build version
 --help         Show this help
 
-No network probes, telemetry, automatic writes or background services.
+Only update-check contacts GitHub. No telemetry or background services.
 Ordinary output may contain private data. Use --redact when sharing.`
 
 func run(args []string) int {
@@ -46,7 +49,7 @@ func run(args []string) int {
 			redact = true
 		case "--no-color":
 			color = false
-		case "identity", "hardware", "disks", "network", "services", "security", "export", "live":
+		case "identity", "hardware", "disks", "network", "services", "security", "export", "live", "update-check":
 			if name != "" {
 				fmt.Fprintln(os.Stderr, "Choose one command.")
 				return 2
@@ -56,6 +59,30 @@ func run(args []string) int {
 			fmt.Fprintln(os.Stderr, "Unknown option or command. See serverdna --help.")
 			return 2
 		}
+	}
+	if name == "update-check" {
+		r, err := update.Check(version)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, "Update check failed:", err)
+			return 1
+		}
+		if jsonMode {
+			if json.NewEncoder(os.Stdout).Encode(r) != nil {
+				return 1
+			}
+			return 0
+		}
+		status := "Up to date"
+		if r.Available {
+			status = "Update available"
+		} else if r.Installed != r.Latest {
+			status = "Ahead of published releases"
+		}
+		fmt.Printf("ServerDNA / by Nettrede\n\nInstalled   %s\nLatest      %s\nStatus      %s\n", version, r.Latest, status)
+		if r.Available {
+			fmt.Println(r.URL)
+		}
+		return 0
 	}
 	if name == "live" {
 		if jsonMode || !tty || os.Getenv("TERM") == "dumb" {

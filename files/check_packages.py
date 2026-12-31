@@ -43,7 +43,7 @@ assert len(lines)==4
 expected=set()
 for arch in ("amd64","arm64"):
     binary=dist/("serverdna-linux-"+arch)
-    deb=dist/("serverdna_0.1.0~dev_"+arch+".deb")
+    deb=dist/("serverdna_0.1.1~dev_"+arch+".deb")
     for p in (binary,deb):
         expected.add(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name)
     items=list(members(deb.read_bytes()))

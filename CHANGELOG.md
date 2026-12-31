@@ -4,7 +4,12 @@ All notable user-facing changes belong here. Newest entries first.
 Move reviewed changes into a dated section only when a release is signed.
 Pre-release builds may change their output before the first stable schema.
 
-## Unreleased · 0.1.0-dev
+## 0.1.1-dev
+
+- Add a one-command installer for Ubuntu and Debian with architecture selection and pinned package checksums. The same command upgrades an older installation.
+- Add explicit `serverdna update-check` and JSON output. Only this command makes an HTTPS request. No inventory is collected for this request. Nothing is installed automatically.
+
+## 0.1.0-dev
 
 ### Added
 
